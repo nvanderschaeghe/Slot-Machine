@@ -18,25 +18,33 @@ namespace Slot_Machine
             const int ARRAY_ROWS = 3;
             const int ARRAY_COLUMS = 3;
             const int ROW_INDEX_ZERO = 0;
+            const int ROW_INDEX_ONE = 1;
+            const int ROW_INDEX_TWO = 2;
             const int COLUMN_INDEX_ZERO = 0;
+            const int COLUMN_INDEX_ONE = 1;
+            const int COLUMN_INDEX_TWO = 2;
             const int RANDOM_MINIMUM_NUMBER = 1;
             const int RANDOM_MAXIMIM_NUMBER = 5;
             const int ROWS_OFFSET = 1;
+            const int CENTER_ROW = 1;
+            const int REWARD_ONE_LINE = 1;
+            string UserWantsToProceedInput = Console.ReadLine();
             Console.WriteLine("How much money do you want to start with?");
             int startBalance = Convert.ToInt32(Console.ReadLine());
+            int currentBalance = startBalance;
             int[,] array2D = new int[ARRAY_ROWS, ARRAY_COLUMS];
             int rowIndex = ROW_INDEX_ZERO;
             int columnIndex = COLUMN_INDEX_ZERO;
             Boolean chosenModeIsValid = false;
             Boolean UserWantsToProceed = true;
             int chosenModeByPlayer = NO_MODE_CHOSEN;
-            while (UserWantsToProceed = true)
+            while (UserWantsToProceed == true)
             {
 
 
                 while (chosenModeIsValid == false)
                 {
-                    Console.WriteLine($"What mode do you want to play?\n Press 1 for centerline only\n Press 2 for all horizontal lines\n Press 3 for all vertical lines\n Press 4 for the diagonals");
+                    Console.WriteLine($"Hello player, you have {currentBalance} Euro left,what mode do you want to play?\n Press 1 for centerline only\n Press 2 for all horizontal lines\n Press 3 for all vertical lines\n Press 4 for the diagonals");
                     chosenModeByPlayer = Convert.ToInt32(Console.ReadLine());
                     if (chosenModeByPlayer == MODE_CENTER_LINE || chosenModeByPlayer == MODE_ALL_HORIZONTAL_LINES || chosenModeByPlayer == MODE_ALL_VERTICAL_LINES || chosenModeByPlayer == MODE_DIAGONALS)
                     {
@@ -78,8 +86,44 @@ namespace Slot_Machine
 
                 }
                 //mode MODE_CENTER_LINE
-            }
+                if (chosenModeByPlayer == MODE_CENTER_LINE)
+                {
+                    currentBalance -= MODE_CENTER_LINE_COST;
+                    if (array2D[CENTER_ROW, COLUMN_INDEX_ONE] == array2D[CENTER_ROW, COLUMN_INDEX_ZERO] && array2D[CENTER_ROW, COLUMN_INDEX_TWO] == array2D[CENTER_ROW, COLUMN_INDEX_ZERO])
+                    {
+                        Console.WriteLine($"Congratulations you won {REWARD_ONE_LINE} Euro");
+                        currentBalance += REWARD_ONE_LINE;
+                        Console.WriteLine($"Your balance is {currentBalance} Euro, do you want to proceed? Yes or No");
+                        UserWantsToProceedInput = Console.ReadLine();
+                        if (UserWantsToProceedInput == "Yes")
+                        {
+                            UserWantsToProceed = true;
+                            
+                        }
+                        if (UserWantsToProceedInput == "No")
+                        {
+                            UserWantsToProceed = false;
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine($"You lost, you're currect balance is {currentBalance} Euro, do you want to proceed? Yes or No");   
+                        UserWantsToProceedInput = Console.ReadLine();
+                        if (UserWantsToProceedInput == "Yes")
+                        {
+                            UserWantsToProceed = true;
+                            continue;
+                        }
+                        if (UserWantsToProceedInput == "No")
+                        {
+                            UserWantsToProceed = false;
+                        }
+                    }
 
+                }
+            }
         }
     }
 }
+
