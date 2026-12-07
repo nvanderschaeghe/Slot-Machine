@@ -44,7 +44,7 @@ namespace Slot_Machine
 
                 while (chosenModeIsValid == false)
                 {
-                    Console.WriteLine($"Hello player, you have {currentBalance} Euro left,what mode do you want to play?\n Press 1 for centerline only\n Press 2 for all horizontal lines\n Press 3 for all vertical lines\n Press 4 for the diagonals");
+                    Console.WriteLine($"Hello player, you have {currentBalance} Euro left,what mode do you want to play?\n Press {MODE_CENTER_LINE} for centerline only\n Press {MODE_ALL_HORIZONTAL_LINES} for all horizontal lines\n Press {MODE_ALL_VERTICAL_LINES} for all vertical lines\n Press {MODE_DIAGONALS} for the diagonals");
                     chosenModeByPlayer = Convert.ToInt32(Console.ReadLine());
                     if (chosenModeByPlayer == MODE_CENTER_LINE || chosenModeByPlayer == MODE_ALL_HORIZONTAL_LINES || chosenModeByPlayer == MODE_ALL_VERTICAL_LINES || chosenModeByPlayer == MODE_DIAGONALS)
                     {
