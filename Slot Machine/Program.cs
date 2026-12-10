@@ -86,10 +86,24 @@ namespace Slot_Machine
 
                 }
                 //mode MODE_CENTER_LINE
+
                 if (chosenModeByPlayer == MODE_CENTER_LINE)
                 {
                     currentBalance -= MODE_CENTER_LINE_COST;
-                    if (array2D[CENTER_ROW, COLUMN_INDEX_ONE] == array2D[CENTER_ROW, COLUMN_INDEX_ZERO] && array2D[CENTER_ROW, COLUMN_INDEX_TWO] == array2D[CENTER_ROW, COLUMN_INDEX_ZERO])
+                    Boolean allCharactersAreEqual = false;
+                    for (columnIndex = COLUMN_INDEX_ONE; columnIndex < ARRAY_COLUMS ; columnIndex++)
+                    {
+                        if (array2D[ROW_INDEX_TWO, COLUMN_INDEX_ZERO] == array2D[ROW_INDEX_TWO, columnIndex])
+                        {
+                            allCharactersAreEqual = true;
+                        }
+                        else
+                        {
+                            allCharactersAreEqual = false;
+                            break;
+                        }
+                    }
+                    if (allCharactersAreEqual == true)
                     {
                         Console.WriteLine($"Congratulations you won {REWARD_ONE_LINE} Euro");
                         currentBalance += REWARD_ONE_LINE;
@@ -106,7 +120,7 @@ namespace Slot_Machine
                             break;
                         }
                     }
-                    else
+                    if (allCharactersAreEqual == false)
                     {
                         Console.WriteLine($"You lost, you're currect balance is {currentBalance} Euro, do you want to proceed? Yes or No");   
                         UserWantsToProceedInput = Console.ReadLine();
