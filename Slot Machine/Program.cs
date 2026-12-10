@@ -40,8 +40,6 @@ namespace Slot_Machine
             int chosenModeByPlayer = NO_MODE_CHOSEN;
             while (UserWantsToProceed == true)
             {
-
-
                 while (chosenModeIsValid == false)
                 {
                     Console.WriteLine($"Hello player, you have {currentBalance} Euro left,what mode do you want to play?\n Press {MODE_CENTER_LINE} for centerline only\n Press {MODE_ALL_HORIZONTAL_LINES} for all horizontal lines\n Press {MODE_ALL_VERTICAL_LINES} for all vertical lines\n Press {MODE_DIAGONALS} for the diagonals");
@@ -58,6 +56,8 @@ namespace Slot_Machine
                 }
 
                 //Generate random numbers in Array 
+                rowIndex = ROW_INDEX_ZERO;
+                columnIndex = COLUMN_INDEX_ZERO;
                 while (rowIndex <= ARRAY_ROWS - ROWS_OFFSET)
                 {
                     Random random = new Random();
@@ -132,6 +132,8 @@ namespace Slot_Machine
                         if (UserWantsToProceedInput == "No")
                         {
                             UserWantsToProceed = false;
+
+
                         }
                     }
 
