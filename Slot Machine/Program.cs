@@ -28,6 +28,7 @@ namespace Slot_Machine
             const int ROWS_OFFSET = 1;
             const int CENTER_ROW = 1;
             const int REWARD_ONE_LINE = 1;
+            const int OUT_OF_MONEY = 0;
             string UserWantsToProceedInput = Console.ReadLine();
             Console.WriteLine("How much money do you want to start with?");
             int startBalance = Convert.ToInt32(Console.ReadLine());
@@ -40,6 +41,7 @@ namespace Slot_Machine
             int chosenModeByPlayer = NO_MODE_CHOSEN;
             while (UserWantsToProceed == true)
             {
+
                 chosenModeIsValid = false;
                 while (chosenModeIsValid == false)
                 {
@@ -128,17 +130,26 @@ namespace Slot_Machine
                         if (UserWantsToProceedInput == "Yes")
                         {
                             UserWantsToProceed = true;
-                            continue;
+
                         }
                         if (UserWantsToProceedInput == "No")
                         {
                             UserWantsToProceed = false;
+                            break;
 
 
                         }
                     }
 
+
                 }
+                if (currentBalance <= OUT_OF_MONEY)
+                {
+                    Console.WriteLine("You don't have any balance left to continue playing\n Thank you for playing!");
+                    break;
+                }
+                else
+                    continue;
             }
         }
     }
