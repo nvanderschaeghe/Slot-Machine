@@ -50,7 +50,7 @@ namespace Slot_Machine
                 chosenModeIsValid = false;
                 while (chosenModeIsValid == false)
                 {
-                    Console.WriteLine($"Hello player, you have {currentBalance} Euro left,what mode do you want to play?\n Press {MODE_CENTER_LINE} for centerline only\n Press {MODE_ALL_HORIZONTAL_LINES} for all horizontal lines\n Press {MODE_ALL_VERTICAL_LINES} for all vertical lines\n Press {MODE_DIAGONALS} for the diagonals");
+                    Console.WriteLine($"Hello player,what mode do you want to play?\n Press {MODE_CENTER_LINE} for centerline only\n Press {MODE_ALL_HORIZONTAL_LINES} for all horizontal lines\n Press {MODE_ALL_VERTICAL_LINES} for all vertical lines\n Press {MODE_DIAGONALS} for the diagonals");
                     chosenModeByPlayer = Convert.ToInt32(Console.ReadLine());
                     if (chosenModeByPlayer == MODE_CENTER_LINE || chosenModeByPlayer == MODE_ALL_HORIZONTAL_LINES || chosenModeByPlayer == MODE_ALL_VERTICAL_LINES || chosenModeByPlayer == MODE_DIAGONALS)
                     {
@@ -115,34 +115,11 @@ namespace Slot_Machine
                     {
                         Console.WriteLine($"Congratulations you won {REWARD_ONE_LINE} Euro");
                         currentBalance += REWARD_ONE_LINE;
-                        Console.WriteLine($"Your balance is {currentBalance} Euro, do you want to proceed? Yes or No");
-                        UserWantsToProceedInput = Console.ReadLine();
-                        if (UserWantsToProceedInput == "Yes")
-                        {
-                            UserWantsToProceed = true;
 
-                        }
-                        if (UserWantsToProceedInput == "No")
-                        {
-                            UserWantsToProceed = false;
-                            break;
-                        }
                     }
                     if (allCharactersAreEqual == false)
                     {
-                        Console.WriteLine($"You lost, you're currect balance is {currentBalance} Euro, do you want to proceed? Yes or No");
-                        UserWantsToProceedInput = Console.ReadLine();
-                        if (UserWantsToProceedInput == "Yes")
-                        {
-                            UserWantsToProceed = true;
-
-                        }
-                        if (UserWantsToProceedInput == "No")
-
-                        {
-                            UserWantsToProceed = false;
-                            break;
-                        }
+                        Console.WriteLine($"no win this time, keep playing!");
                     }
 
 
@@ -197,14 +174,28 @@ namespace Slot_Machine
 
                     }
                 }
-
                 if (currentBalance <= OUT_OF_MONEY)
                 {
                     Console.WriteLine("You don't have any balance left to continue playing\n Thank you for playing!");
                     break;
                 }
-                else
-                    continue;
+                if (currentBalance > OUT_OF_MONEY)
+                {
+                    Console.WriteLine($"Your balance is {currentBalance} Euro, do you want to proceed? Yes or No");
+                    UserWantsToProceedInput = Console.ReadLine();
+                    if (UserWantsToProceedInput == "Yes")
+                    {
+                        UserWantsToProceed = true;
+
+                    }
+                    if (UserWantsToProceedInput == "No")
+                    {
+                        UserWantsToProceed = false;
+                        break;
+                    }
+                }
+
+
             }
         }
     }
