@@ -174,6 +174,59 @@ namespace Slot_Machine
 
                     }
                 }
+
+                //mode MODE_VERTICAL_LINE
+                rowIndex = ROW_INDEX_ZERO;
+                columnIndex = COLUMN_INDEX_ZERO;
+                if (chosenModeByPlayer == MODE_ALL_VERTICAL_LINES)
+                {
+                    if (currentBalance < MODE_ALL_VERTICAL_COST)
+                    {
+                        Console.WriteLine($"Your balance is {currentBalance} Euro, this mode costs {MODE_ALL_VERTICAL_COST} Euro.\nyou don't have enough money to play this mode, please choose another mode. ");
+                        UserWantsToProceed = true;
+                    }
+                    if (currentBalance >= MODE_ALL_VERTICAL_COST)
+                    {
+                        currentBalance -= MODE_ALL_VERTICAL_COST;
+                        Boolean allCharactersAreEqual = false;
+                        while (columnIndex < ARRAY_COLUMS)
+                        {
+                            if (array2D[ROW_INDEX_ZERO, columnIndex] == array2D[rowIndex, columnIndex])
+                            {
+                                allCharactersAreEqual = true;
+                                rowIndex++;
+                                if (rowIndex == ARRAY_ROWS)
+                                {
+                                    linesWithEqualNumbers++;
+                                    columnIndex++;
+                                    rowIndex = ROW_INDEX_ZERO;
+                                }
+                            }
+                            else
+                            {
+                                allCharactersAreEqual = false;
+                                columnIndex++;
+                                rowIndex = ROW_INDEX_ZERO;
+                            }
+
+                        }
+                        if (linesWithEqualNumbers != ZERO_LINES_WITH_EQUAL_NUMBERS)
+                        {
+                            profitFromThisGame = REWARD_ONE_LINE * linesWithEqualNumbers;
+                            currentBalance += profitFromThisGame;
+                            Console.WriteLine($"Congratulations, you won {profitFromThisGame} line(s)!!");
+
+                        }
+                        else
+                        {
+                            Console.WriteLine("Unfortunately, no win this game, Keep Playing!!");
+
+                        }
+
+                    }
+                }
+
+
                 if (currentBalance <= OUT_OF_MONEY)
                 {
                     Console.WriteLine("You don't have any balance left to continue playing\n Thank you for playing!");
