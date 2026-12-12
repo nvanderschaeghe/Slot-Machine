@@ -29,6 +29,8 @@ namespace Slot_Machine
             const int CENTER_ROW = 1;
             const int REWARD_ONE_LINE = 1;
             const int OUT_OF_MONEY = 0;
+            const int ZERO_LINES_WITH_EQUAL_NUMBERS = 0;
+            const int ZERO_PROFIT = 0;
             string UserWantsToProceedInput = Console.ReadLine();
             Console.WriteLine("How much money do you want to start with?");
             int startBalance = Convert.ToInt32(Console.ReadLine());
@@ -36,11 +38,14 @@ namespace Slot_Machine
             int[,] array2D = new int[ARRAY_ROWS, ARRAY_COLUMS];
             int rowIndex = ROW_INDEX_ZERO;
             int columnIndex = COLUMN_INDEX_ZERO;
+            int linesWithEqualNumbers = ZERO_LINES_WITH_EQUAL_NUMBERS;
             Boolean chosenModeIsValid = false;
             Boolean UserWantsToProceed = true;
             int chosenModeByPlayer = NO_MODE_CHOSEN;
             while (UserWantsToProceed == true)
             {
+                linesWithEqualNumbers = ZERO_LINES_WITH_EQUAL_NUMBERS;
+                int profitFromThisGame = ZERO_PROFIT;
 
                 chosenModeIsValid = false;
                 while (chosenModeIsValid == false)
@@ -94,7 +99,7 @@ namespace Slot_Machine
                 {
                     currentBalance -= MODE_CENTER_LINE_COST;
                     Boolean allCharactersAreEqual = false;
-                    for (columnIndex = COLUMN_INDEX_ONE; columnIndex < ARRAY_COLUMS ; columnIndex++)
+                    for (columnIndex = COLUMN_INDEX_ONE; columnIndex < ARRAY_COLUMS; columnIndex++)
                     {
                         if (array2D[ROW_INDEX_TWO, COLUMN_INDEX_ZERO] == array2D[ROW_INDEX_TWO, columnIndex])
                         {
@@ -115,7 +120,7 @@ namespace Slot_Machine
                         if (UserWantsToProceedInput == "Yes")
                         {
                             UserWantsToProceed = true;
-                            
+
                         }
                         if (UserWantsToProceedInput == "No")
                         {
@@ -125,7 +130,7 @@ namespace Slot_Machine
                     }
                     if (allCharactersAreEqual == false)
                     {
-                        Console.WriteLine($"You lost, you're currect balance is {currentBalance} Euro, do you want to proceed? Yes or No");   
+                        Console.WriteLine($"You lost, you're currect balance is {currentBalance} Euro, do you want to proceed? Yes or No");
                         UserWantsToProceedInput = Console.ReadLine();
                         if (UserWantsToProceedInput == "Yes")
                         {
@@ -133,16 +138,66 @@ namespace Slot_Machine
 
                         }
                         if (UserWantsToProceedInput == "No")
+
                         {
                             UserWantsToProceed = false;
                             break;
-
-
                         }
                     }
 
 
                 }
+                //mode MODE_ALL_HORIZONTAL_LINE
+                rowIndex = ROW_INDEX_ZERO;
+                columnIndex = COLUMN_INDEX_ZERO;
+                if (chosenModeByPlayer == MODE_ALL_HORIZONTAL_LINES)
+                {
+                    if (currentBalance < MODE_ALL_HORIZONTAL_COST)
+                    {
+                        Console.WriteLine($"Your balance is {currentBalance} Euro, this mode costs {MODE_ALL_HORIZONTAL_COST} Euro.\nyou don't have enough money to play this mode, please choose another mode. ");
+                        UserWantsToProceed = true;
+                    }
+                    if (currentBalance >= MODE_ALL_HORIZONTAL_COST)
+                    {
+                        currentBalance -= MODE_ALL_HORIZONTAL_COST;
+                        Boolean allCharactersAreEqual = false;
+                        while (rowIndex < ARRAY_ROWS)
+                        {
+                            if (array2D[rowIndex, COLUMN_INDEX_ZERO] == array2D[rowIndex, columnIndex])
+                            {
+                                allCharactersAreEqual = true;
+                                columnIndex++;
+                                if (columnIndex == ARRAY_COLUMS)
+                                {
+                                    linesWithEqualNumbers++;
+                                    rowIndex++;
+                                    columnIndex = COLUMN_INDEX_ZERO;
+                                }
+                            }
+                            else
+                            {
+                                allCharactersAreEqual = false;
+                                rowIndex++;
+                                columnIndex = COLUMN_INDEX_ZERO;
+                            }
+
+                        }
+                        if (linesWithEqualNumbers != ZERO_LINES_WITH_EQUAL_NUMBERS)
+                        {
+                            profitFromThisGame = REWARD_ONE_LINE * linesWithEqualNumbers;
+                            currentBalance += profitFromThisGame;
+                            Console.WriteLine($"Congratulations, you won {profitFromThisGame} line(s)!!");
+
+                        }
+                        else
+                        {
+                            Console.WriteLine("Unfortunately, no win this game, Keep Playing!!");
+
+                        }
+
+                    }
+                }
+
                 if (currentBalance <= OUT_OF_MONEY)
                 {
                     Console.WriteLine("You don't have any balance left to continue playing\n Thank you for playing!");
@@ -154,4 +209,5 @@ namespace Slot_Machine
         }
     }
 }
+
 
