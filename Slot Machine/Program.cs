@@ -32,9 +32,21 @@ namespace Slot_Machine
             const int ZERO_LINES_WITH_EQUAL_NUMBERS = 0;
             const int ZERO_PROFIT = 0;
             const int DEVIDE_BY_TWO = 2;
-            string UserWantsToProceedInput = Console.ReadLine();
-            Console.WriteLine("How much money do you want to start with?");
-            int startBalance = Convert.ToInt32(Console.ReadLine());
+            int startBalance = OUT_OF_MONEY;
+
+            Boolean startBalanceConvertToIntResult = false;
+            while (startBalanceConvertToIntResult == false)
+            {
+                Console.WriteLine("How much money do you want to start with?");
+                string startBalanceRaw = Console.ReadLine();
+                startBalanceConvertToIntResult = int.TryParse(startBalanceRaw, out startBalance);
+                if (startBalanceConvertToIntResult == false)
+                {
+                    Console.WriteLine("This is not a valid number, please type in a number");
+                }
+            }
+
+
             int currentBalance = startBalance;
             int[,] array2D = new int[ARRAY_ROWS, ARRAY_COLUMS];
             int rowIndex = ROW_INDEX_ZERO;
@@ -102,7 +114,6 @@ namespace Slot_Machine
                     Boolean allCharactersAreEqual = false;
                     int rowCount = array2D.GetLength(GET_LENGTH_ROWS);
                     int centerRow = Math.Abs(rowCount / DEVIDE_BY_TWO);
-                    Console.WriteLine($"The center line is {centerRow}");
                     for (columnIndex = COLUMN_INDEX_ONE; columnIndex < ARRAY_COLUMS; columnIndex++)
                     {
                         if (array2D[centerRow, COLUMN_INDEX_ZERO] == array2D[centerRow, columnIndex])
@@ -308,7 +319,7 @@ namespace Slot_Machine
                 if (currentBalance > OUT_OF_MONEY)
                 {
                     Console.WriteLine($"Your balance is {currentBalance} Euro, do you want to proceed? Yes or No");
-                    UserWantsToProceedInput = Console.ReadLine();
+                    string UserWantsToProceedInput = Console.ReadLine();
                     if (UserWantsToProceedInput == "Yes")
                     {
                         UserWantsToProceed = true;
