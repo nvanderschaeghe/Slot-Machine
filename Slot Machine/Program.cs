@@ -27,7 +27,7 @@ namespace Slot_Machine
             const int RANDOM_MAXIMIM_NUMBER = 5;
             const int ROWS_OFFSET = 1;
             const int GET_LENGTH_ROWS = 0;
-            const int REWARD_ONE_LINE = 3;
+            const int REWARD_ONE_LINE = 4;
             const int OUT_OF_MONEY = 0;
             const int ZERO_LINES_WITH_EQUAL_NUMBERS = 0;
             const int ZERO_PROFIT = 0;
@@ -179,7 +179,7 @@ namespace Slot_Machine
                         {
                             profitFromThisGame = REWARD_ONE_LINE * linesWithEqualNumbers;
                             currentBalance += profitFromThisGame;
-                            Console.WriteLine($"Congratulations, you won {profitFromThisGame} line(s)!!");
+                            Console.WriteLine($"Congratulations, you won {profitFromThisGame} Euro!!");
 
                         }
                         else
@@ -230,7 +230,7 @@ namespace Slot_Machine
                         {
                             profitFromThisGame = REWARD_ONE_LINE * linesWithEqualNumbers;
                             currentBalance += profitFromThisGame;
-                            Console.WriteLine($"Congratulations, you won {profitFromThisGame} line(s)!!");
+                            Console.WriteLine($"Congratulations, you won {profitFromThisGame} Euro!!");
 
                         }
                         else
@@ -299,7 +299,7 @@ namespace Slot_Machine
                         {
                             profitFromThisGame = REWARD_ONE_LINE * linesWithEqualNumbers;
                             currentBalance += profitFromThisGame;
-                            Console.WriteLine($"Congratulations, you won {profitFromThisGame} line(s)!!");
+                            Console.WriteLine($"Congratulations, you won {profitFromThisGame} Euro!!");
 
                         }
                         else
