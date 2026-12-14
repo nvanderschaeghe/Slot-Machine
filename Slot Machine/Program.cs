@@ -32,6 +32,7 @@ namespace Slot_Machine
             const int ZERO_LINES_WITH_EQUAL_NUMBERS = 0;
             const int ZERO_PROFIT = 0;
             const int DEVIDE_BY_TWO = 2;
+            const string KEEP_PLAYING_INPUT = "yes";
             int startBalance = OUT_OF_MONEY;
 
             Boolean startBalanceConvertToIntResult = false;
@@ -320,14 +321,13 @@ namespace Slot_Machine
                 {
                     Console.WriteLine($"Your balance is {currentBalance} Euro, do you want to proceed? Yes or No");
                     string UserWantsToProceedInput = Console.ReadLine();
-                    if (UserWantsToProceedInput == "Yes")
+                    if (UserWantsToProceedInput.ToLower() == KEEP_PLAYING_INPUT)
                     {
                         UserWantsToProceed = true;
 
                     }
-                    if (UserWantsToProceedInput == "No")
+                    else
                     {
-                        UserWantsToProceed = false;
                         break;
                     }
                 }
