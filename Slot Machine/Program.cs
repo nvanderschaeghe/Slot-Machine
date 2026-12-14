@@ -26,11 +26,12 @@ namespace Slot_Machine
             const int RANDOM_MINIMUM_NUMBER = 1;
             const int RANDOM_MAXIMIM_NUMBER = 5;
             const int ROWS_OFFSET = 1;
-            const int CENTER_ROW = 1;
+            const int GET_LENGTH_ROWS = 0;
             const int REWARD_ONE_LINE = 1;
             const int OUT_OF_MONEY = 0;
             const int ZERO_LINES_WITH_EQUAL_NUMBERS = 0;
             const int ZERO_PROFIT = 0;
+            const int DEVIDE_BY_TWO = 2;
             string UserWantsToProceedInput = Console.ReadLine();
             Console.WriteLine("How much money do you want to start with?");
             int startBalance = Convert.ToInt32(Console.ReadLine());
@@ -99,9 +100,12 @@ namespace Slot_Machine
                 {
                     currentBalance -= MODE_CENTER_LINE_COST;
                     Boolean allCharactersAreEqual = false;
+                    int rowCount = array2D.GetLength(GET_LENGTH_ROWS);
+                    int centerRow = Math.Abs(rowCount / DEVIDE_BY_TWO);
+                    Console.WriteLine($"The center line is {centerRow}");
                     for (columnIndex = COLUMN_INDEX_ONE; columnIndex < ARRAY_COLUMS; columnIndex++)
                     {
-                        if (array2D[ROW_INDEX_TWO, COLUMN_INDEX_ZERO] == array2D[ROW_INDEX_TWO, columnIndex])
+                        if (array2D[centerRow, COLUMN_INDEX_ZERO] == array2D[centerRow, columnIndex])
                         {
                             allCharactersAreEqual = true;
                         }
