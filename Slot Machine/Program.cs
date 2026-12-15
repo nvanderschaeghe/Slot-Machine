@@ -31,7 +31,6 @@ namespace Slot_Machine
             const int OUT_OF_MONEY = 0;
             const int ZERO_LINES_WITH_EQUAL_NUMBERS = 0;
             const int ZERO_PROFIT = 0;
-            const int DEVIDE_BY_TWO = 2;
             const string KEEP_PLAYING_INPUT = "yes";
             int startBalance = OUT_OF_MONEY;
 
@@ -124,7 +123,7 @@ namespace Slot_Machine
                     currentBalance -= MODE_CENTER_LINE_COST;
                     Boolean allCharactersAreEqual = false;
                     int rowCount = array2D.GetLength(GET_LENGTH_ROWS);
-                    int centerRow = Math.Abs(rowCount / DEVIDE_BY_TWO);
+                    int centerRow = rowCount / 2;
                     for (columnIndex = COLUMN_INDEX_ONE; columnIndex < ARRAY_COLUMS; columnIndex++)
                     {
                         if (array2D[centerRow, COLUMN_INDEX_ZERO] == array2D[centerRow, columnIndex])
