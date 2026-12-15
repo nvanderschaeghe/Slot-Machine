@@ -60,21 +60,31 @@ namespace Slot_Machine
             {
                 linesWithEqualNumbers = ZERO_LINES_WITH_EQUAL_NUMBERS;
                 int profitFromThisGame = ZERO_PROFIT;
-
+                //Mode selection
                 chosenModeIsValid = false;
                 while (chosenModeIsValid == false)
                 {
+
                     Console.WriteLine($"Hello player,what mode do you want to play?\n Press {MODE_CENTER_LINE} for centerline only\n Press {MODE_ALL_HORIZONTAL_LINES} for all horizontal lines\n Press {MODE_ALL_VERTICAL_LINES} for all vertical lines\n Press {MODE_DIAGONALS} for the diagonals");
-                    chosenModeByPlayer = Convert.ToInt32(Console.ReadLine());
-                    if (chosenModeByPlayer == MODE_CENTER_LINE || chosenModeByPlayer == MODE_ALL_HORIZONTAL_LINES || chosenModeByPlayer == MODE_ALL_VERTICAL_LINES || chosenModeByPlayer == MODE_DIAGONALS)
+                    string chosenModeByPlayerRaw = Console.ReadLine();
+                    Boolean chosenModeByPlayerToIntResult = int.TryParse(chosenModeByPlayerRaw, out chosenModeByPlayer);
+                    if (chosenModeByPlayerToIntResult == false)
                     {
-                        chosenModeIsValid = true;
+                        Console.WriteLine("This is not a valid number, please type in a number");
                     }
-                    else
+                    if (chosenModeByPlayerToIntResult == true)
                     {
-                        chosenModeIsValid = false;
-                        Console.WriteLine($"{chosenModeByPlayer} is not a valid option");
+                        if (chosenModeByPlayer == MODE_CENTER_LINE || chosenModeByPlayer == MODE_ALL_HORIZONTAL_LINES || chosenModeByPlayer == MODE_ALL_VERTICAL_LINES || chosenModeByPlayer == MODE_DIAGONALS)
+                        {
+                            chosenModeIsValid = true;
+                        }
+                        else
+                        {
+                            chosenModeIsValid = false;
+                            Console.WriteLine($"{chosenModeByPlayer} is not a valid option");
+                        }
                     }
+
                 }
 
                 //Generate random numbers in Array 
